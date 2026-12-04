@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Infinite Christmas Squishy Advent Calendar</title>
+<style>
+  /* =========================================================
+     BASE RESET & FESTIVE WINTER SKY BACKGROUND
+     ========================================================= */
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 14px 10px 36px;
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', 'Nunito', 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1b3a5c 0%, #0d1f35 55%, #07111e 100%);
+    color: #fff8eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  /* Falling Snow Canvas */
+  #snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Main Advent House Wrapper */
+  .advent-house-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 880px;
+    max-width: 98vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* =========================================================
+     CHALET ROOF, PUFFING CHIMNEY, WREATH & GARLAND
+     ========================================================= */
+  .roof-section {
+    position: relative;
+    width: 100%;
+    height: 168px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: -4px;
+    z-index: 5;
+  }
+
+  /* Brick Chimney with Rising Smoke */
+  .chimney {
+    position: absolute;
+    right: 13%;
+    top: 16px;
+    width: 58px;
+    height: 82px;
+    background:
+      repeating-linear-gradient(0deg, #8b261d 0px, #8b261d 12px, #591610 12px, #591610 14px),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0px, rgba(0, 0, 0, 0.18) 2px, transparent 2px, transparent 20px);
+    border: 3px solid #4a120d;
+    border-radius: 4px 4px 0 0;
+    z-index: 1;
+    box-shadow: inset -6px 0 10px rgba(0, 0, 0, 0.35);
+  }
+  .chimney-snow {
+    position: absolute;
+    top: -10px;
+    left: -6px;
+    width: 66px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 10px 10px 6px 6px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+  }
+  .smoke-puff {
+    position: absolute;
+    top: -22px;
+    left: 16px;
+    width: 22px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    animation: puffRise 3.2s infinite ease-out;
+    pointer-events: none;
+  }
+  .smoke-puff.p2 { animation-delay: 1.1s; left: 22px; width: 18px; height: 18px; }
+  .smoke-puff.p3 { animation-delay: 2.2s; left: 12px; width: 25px; height: 25px; }
+
+  @keyframes puffRise {
+    0%   { transform: translate(0, 0) scale(0.5); opacity: 0.75; }
+    50%  { transform: translate(12px, -32px) scale(1.2); opacity: 0.45; }
+    100% { transform: translate(26px, -68px) scale(1.9); opacity: 0; }
+  }
+
+  /* Pitched Chalet Roof SVG */
+  .roof-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 168px;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+  }
+
+  /* Festive Gable Wreath */
+  .gable-wreath {
+    position: relative;
+    z-index: 4;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 36%, #1f6b3a 38%, #2d8a4e 68%, #144d28 100%);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 0 6px rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wreath-bow {
+    position: absolute;
+    bottom: -4px;
+    font-size: 20px;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  }
+  .wreath-berries {
+    position: absolute;
+    top: 5px;
+    left: 14px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff2a4b;
+    box-shadow: 22px 2px 0 #ff2a4b, 30px 18px 0 #ffd166, -6px 20px 0 #ffd166, 10px -2px 0 #ff2a4b;
+  }
+
+  /* Warm Wooden Sign Plaque on the Roof */
+  .wooden-plaque {
+    position: relative;
+    z-index: 5;
+    background: linear-gradient(180deg, #8b4a24 0%, #613014 100%);
+    border: 4px solid #e6b85c;
+    border-radius: 14px;
+    padding: 7px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 220, 160, 0.25);
+    text-align: center;
+  }
+  .wooden-plaque h1 {
+    margin: 0;
+    font-size: 23px;
+    color: #fff3c4;
+    text-shadow: 0 2px 3px #3b1705;
+    letter-spacing: 0.6px;
+  }
+
+  /* Evergreen Garland & Twinkling Fairy Lights */
+  .garland-bar {
+    position: relative;
+    z-index: 6;
+    width: 98%;
+    height: 28px;
+    background: repeating-linear-gradient(
+      90deg,
+      #1b5e32 0px, #2d8649 18px, #144726 36px
+    );
+    border-top: 3px solid #3fa35d;
+    border-bottom: 3px solid #0e331b;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    margin-bottom: -12px;
+  }
+  .fairy-bulb {
+    width: 13px;
+    height: 17px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    animation: bulbTwinkle 1.6s infinite alternate ease-in-out;
+  }
+  .fairy-bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 12px #ff4d6d; animation-delay: 0s; }
+  .fairy-bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0.4s; }
+  .fairy-bulb:nth-child(4n+3) { background: #4cc9f0; box-shadow: 0 0 12px #4cc9f0; animation-delay: 0.8s; }
+  .fairy-bulb:nth-child(4n+4) { background: #80ed99; box-shadow: 0 0 12px #80ed99; animation-delay: 1.2s; }
+
+  @keyframes bulbTwinkle {
+    0%   { opacity: 0.45; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.12); }
+  }
+
+  /* =========================================================
+     ADVENT HOUSE BODY, HUD & HOW-TO-PLAY BANNER
+     ========================================================= */
+  .house-body {
+    width: 96%;
+    background: linear-gradient(180deg, #9d172c 0%, #7d1122 50%, #630c1a 100%);
+    border: 6px solid #e6b85c;
+    border-radius: 10px 10px 22px 22px;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), inset 0 0 32px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    padding-top: 16px;
+  }
+
+  /* Clear How-to-Play Banner */
+  .how-to-play-banner {
+    background: linear-gradient(90deg, #fff5dc 0%, #ffefc7 50%, #fff5dc 100%);
+    color: #5c161e;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-align: center;
+    padding: 9px 14px;
+    border-top: 2px solid #d4a34a;
+    border-bottom: 3px solid #d4a34a;
+    line-height: 1.45;
+  }
+
+  /* Top Status & Controls Bar */
+  .controls-bar {
+    background: rgba(0, 0, 0, 0.28);
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid rgba(230, 184, 92, 0.4);
+  }
+  .status-group, .nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status-pill {
+    background: rgba(15, 25, 22, 0.68);
+    border: 2px solid #e6b85c;
+    color: #fff3c4;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .status-pill.ready {
+    background: #1b6b3a;
+    border-color: #80ed99;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(128, 237, 153, 0.5);
+  }
+  .status-pill.gmt-clock {
+    background: rgba(20, 45, 72, 0.78);
+    border-color: #90e0ef;
+    color: #e0fbfc;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-btn {
+    background: linear-gradient(180deg, #f3cb72 0%, #d49e35 100%);
+    color: #420911;
+    border: 2px solid #fff3c4;
+    padding: 7px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #7a5410;
+    transition: transform 0.1s, filter 0.15s;
+  }
+  .ui-btn:hover:not(:disabled) { filter: brightness(1.08); }
+  .ui-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+  .ui-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .ui-btn.green {
+    background: linear-gradient(180deg, #2d8a4e 0%, #1b5e32 100%);
+    color: #fff8eb;
+    border-color: #e6b85c;
+    box-shadow: 0 3px 0 #0f381d;
+  }
+
+  .page-bar {
+    background: rgba(0, 0, 0, 0.18);
+    padding: 9px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid rgba(230, 184, 92, 0.3);
+  }
+  .page-range-label {
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff3c4;
+    min-width: 155px;
+    text-align: center;
+  }
+
+  /* =========================================================
+     24-DOOR CLASSIC ADVENT CALENDAR GRID
+     ========================================================= */
+  .calendar-board {
+    padding: 18px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 245, 210, 0.08) 0%, transparent 40%),
+      linear-gradient(180deg, #8b1426 0%, #6e0e1d 100%);
+  }
+
+  #door-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    perspective: 1000px;
+  }
+
+  /* Explicit height so doors NEVER collapse */
+  .door-slot {
+    position: relative;
+    width: 100%;
+    height: 118px;
+    border-radius: 12px;
+    background: radial-gradient(circle at center, #2d141a 0%, #120508 100%);
+    border: 2px dashed rgba(255, 232, 163, 0.55);
+    box-shadow: inset 0 6px 16px rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+    overflow: visible;
+    transition: transform 0.15s;
+  }
+
+  /* Inside the open cardboard window */
+  .door-interior {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mini-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Hinged Cardboard Door Leaf */
+  .door-leaf {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 12px;
+    border: 3px solid #e6b85c;
+    transform-origin: left center;
+    transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px 6px 8px;
+    z-index: 4;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.4), inset 0 0 0 2px rgba(255, 245, 200, 0.22);
+  }
+
+  /* Festive holiday door patterns */
+  .door-slot.pat-0 .door-leaf {
+    background:
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 8px, transparent 8px, transparent 16px),
+      linear-gradient(145deg, #c9182b, #8f0d1b);
+  }
+  .door-slot.pat-1 .door-leaf {
+    background:
+      radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.14) 2px, transparent 3px),
+      radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.14) 2px, transparent 3px),
+      linear-gradient(145deg, #277a46, #164d2b);
+  }
+  .door-slot.pat-2 .door-leaf {
+    background: linear-gradient(145deg, #b88428, #825812);
+  }
+  .door-slot.pat-3 .door-leaf {
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255, 232, 163, 0.18) 3px, transparent 4px),
+      linear-gradient(145deg, #1d5c7a, #10384c);
+  }
+
+  /* Left Brass Hinge */
+  .door-hinge {
+    position: absolute;
+    left: -2px;
+    top: 22%;
+    width: 6px;
+    height: 56%;
+    background: linear-gradient(90deg, #8a621c, #ffe8a3, #8a621c);
+    border-radius: 0 3px 3px 0;
+    pointer-events: none;
+  }
+
+  /* Right Shiny Gold Knob */
+  .door-knob {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff9db, #d49e35 70%, #7a5410 100%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+  }
+
+  .door-decor {
+    position: absolute;
+    top: 5px;
+    left: 8px;
+    font-size: 11px;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .door-num {
+    font-weight: 900;
+    color: #fff8e1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    line-height: 1.1;
+    word-break: break-all;
+    text-align: center;
+  }
+
+  .door-badge {
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  /* Door States: Opened, Ready Today, Locked */
+  .door-slot.opened .door-leaf {
+    transform: rotateY(-124deg);
+    pointer-events: none;
+    box-shadow: none;
+  }
+  .door-slot.opened {
+    border-style: solid;
+    border-color: #e6b85c;
+  }
+  .door-slot.opened:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 18px rgba(255, 232, 163, 0.55);
+    z-index: 6;
+  }
+
+  .door-slot.ready .door-leaf {
+    border-color: #fff6b3;
+    box-shadow: 0 0 22px rgba(255, 215, 70, 0.9), inset 0 0 14px rgba(255, 255, 255, 0.35);
+    animation: readyGlow 1.35s infinite ease-in-out;
+  }
+  .door-slot.ready .door-badge {
+    background: #ffd166;
+    color: #5c0c19;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    animation: badgeBounce 0.9s infinite alternate ease-in-out;
+  }
+
+  @keyframes readyGlow {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.045); }
+  }
+  @keyframes badgeBounce {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-3px); }
+  }
+
+  .door-slot.locked .door-leaf {
+    filter: brightness(0.78) saturate(0.8);
+  }
+  .door-slot.locked .door-badge {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px;
+  }
+
+  @keyframes shakeDoor {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-5px) rotate(-2deg); }
+    40%      { transform: translateX(5px) rotate(2deg); }
+    60%      { transform: translateX(-4px) rotate(-1deg); }
+    80%      { transform: translateX(4px) rotate(1deg); }
+  }
+  .door-slot.shake {
+    animation: shakeDoor 0.35s ease-in-out;
+  }
+
+  /* Footer Bar */
+  .house-footer {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 11px 18px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #f8d7da;
+    border-top: 2px solid rgba(230, 184, 92, 0.35);
+  }
+
+  /* Toast Banner */
+  #toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #184e32;
+    color: #fff3c4;
+    border: 3px solid #e6b85c;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 900;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 600;
+    text-align: center;
+    max-width: 92vw;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* =========================================================
+     SPRING-SQUISHY STAGE MODAL
+     ========================================================= */
+  .modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(5, 14, 22, 0.84);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 400;
+    padding: 14px;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .stage-card {
+    width: 460px;
+    max-width: 96vw;
+    background: linear-gradient(180deg, #94162b 0%, #5c0c19 100%);
+    border: 5px solid #e6b85c;
+    border-radius: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    padding: 18px;
+    text-align: center;
+    position: relative;
+    animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes modalPop {
+    0%   { transform: scale(0.75); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .stage-day-badge {
+    display: inline-block;
+    background: #e6b85c;
+    color: #3d060f;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 16px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .stage-title {
+    margin: 0;
+    font-size: 24px;
+    color: #fff6db;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  }
+  .stage-rarity {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 4px 0 10px;
+  }
+
+  #spring-canvas {
+    width: 100%;
+    max-width: 400px;
+    height: 330px;
+    background: radial-gradient(circle at 50% 38%, #1d4d3b 0%, #0b221a 100%);
+    border: 4px solid #e6b85c;
+    border-radius: 18px;
+    display: block;
+    margin: 0 auto;
+    cursor: grab;
+    touch-action: none;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+  }
+  #spring-canvas:active { cursor: grabbing; }
+
+  .stage-hint {
+    font-size: 12.5px;
+    color: #f8d7da;
+    margin: 9px 0 12px;
+    font-weight: bold;
+  }
+
+  .stage-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .fun-btn {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .fun-btn:active { transform: translateY(3px); }
+  .btn-squish { background: #ff758f; color: #fff; box-shadow: 0 4px 0 #b81542; }
+  .btn-boing  { background: #4cc9f0; color: #052638; box-shadow: 0 4px 0 #0077b6; }
+  .btn-close  { background: #ffd166; color: #3d060f; box-shadow: 0 4px 0 #b5832d; }
+
+  /* =========================================================
+     MENU / OPTIONS MODAL
+     ========================================================= */
+  .menu-card {
+    width: 500px;
+    max-width: 96vw;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #122922;
+    border: 4px solid #e6b85c;
+    border-radius: 22px;
+    padding: 20px;
+    color: #fff8eb;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+  }
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(230, 184, 92, 0.35);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .menu-header h2 { margin: 0; color: #fff3c4; font-size: 21px; }
+  .x-btn {
+    background: #c1121f;
+    color: #fff;
+    border: 2px solid #fff3c4;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-weight: 900;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .menu-row {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(230, 184, 92, 0.35);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  .menu-row strong { display: block; color: #fff3c4; font-size: 14.5px; }
+  .menu-row small { color: #c7dcd2; font-size: 12px; display: block; margin-top: 2px; }
+  .peek-input {
+    width: 145px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 2px solid #e6b85c;
+    background: #081511;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .danger-btn {
+    background: linear-gradient(180deg, #ef233c 0%, #b50920 100%);
+    color: #fff;
+    border: 2px solid #ffb3c1;
+    padding: 7px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #6b0412;
+  }
+  .danger-btn:active { transform: translateY(3px); box-shadow: none; }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 740px) {
+    #door-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .door-slot { height: 106px; }
+    .wooden-plaque h1 { font-size: 19px; }
+    .roof-section { height: 146px; }
+    .roof-svg { height: 146px; }
+  }
+  @media (max-width: 480px) {
+    #door-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .door-slot { height: 96px; }
+    .calendar-board { padding: 12px; }
+    .wooden-plaque h1 { font-size: 16px; }
+    .chimney { right: 8%; width: 44px; height: 68px; }
+    .chimney-snow { width: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Falling Snow Background Canvas -->
+<canvas id="snow-canvas"></canvas>
+
+<!-- Floating Toast Notification -->
+<div id="toast">Message</div>
+
+<div class="advent-house-wrapper">
+  <!-- Pitched Snowy Christmas Chalet Roof -->
+  <div class="roof-section">
+    <div class="chimney">
+      <div class="chimney-snow"></div>
+      <div class="smoke-puff"></div>
+      <div class="smoke-puff p2"></div>
+      <div class="smoke-puff p3"></div>
+    </div>
+
+    <svg class="roof-svg" viewBox="0 0 880 168" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Outer Snowy Roof Eaves -->
+      <polygon points="440,6 10,164 870,164" fill="#ffffff"/>
+      <!-- Red & Gold Shingled Gable -->
+      <polygon points="440,22 36,164 844,164" fill="#a81326" stroke="#e6b85c" stroke-width="6"/>
+      <!-- Inner Cream Gable Trim -->
+      <polygon points="440,38 78,164 802,164" fill="#7d1122" stroke="#e6b85c" stroke-width="3" stroke-dasharray="10,6"/>
+      <!-- Snowy Drifts Along Eaves -->
+      <path d="M 10,164 Q 35,148 60,164 T 120,164 T 180,164" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 700,164 Q 735,148 765,164 T 825,164 T 870,164" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+
+    <div class="gable-wreath" aria-hidden="true">
+      <div class="wreath-berries"></div>
+      <div class="wreath-bow">🎀</div>
+    </div>
+
+    <div class="wooden-plaque">
+      <h1>🎄 Infinite Christmas Squishy Advent 🎄</h1>
+    </div>
+  </div>
+
+  <!-- Hanging Evergreen Garland with Twinkling Fairy Lights -->
+  <div class="garland-bar" id="garland-bar"></div>
+
+  <!-- Main Red & Gold Wooden Advent House -->
+  <div class="house-body">
+    <div class="how-to-play-banner">
+      1. Click the glowing door to pop out today's squishy on a spring! &nbsp;•&nbsp; 2. Pull, fling &amp; squish it! &nbsp;•&nbsp; 3. New door unlocks daily at midnight GMT (British Winter Time) forever!
+    </div>
+
+    <div class="controls-bar">
+      <div class="status-group">
+        <div class="status-pill ready" id="status-pill">✨ Day 1 Ready! (GMT)</div>
+        <div class="status-pill gmt-clock" id="gmt-clock-pill" title="British Winter Time (GMT / UTC+0)">🕰️ --:--:-- GMT</div>
+        <div class="status-pill">🫧 Squishes: <span id="squish-count">0</span></div>
+      </div>
+      <div class="nav-group">
+        <button class="ui-btn" id="btn-open-menu" type="button">⚙️ Menu / Options</button>
+      </div>
+    </div>
+
+    <div class="page-bar">
+      <div class="nav-group">
+        <button class="ui-btn green" id="btn-prev" type="button">◀ Prev 24</button>
+        <div class="page-range-label" id="page-range-label">Days 1 – 24</div>
+        <button class="ui-btn green" id="btn-next" type="button">Next 24 ▶</button>
+      </div>
+      <div class="nav-group">
+        <button class="ui-btn" id="btn-jump-today" type="button">🎁 Jump to Today</button>
+      </div>
+    </div>
+
+    <div class="calendar-board">
+      <div id="door-grid"></div>
+    </div>
+
+    <div class="house-footer">
+      💾 Auto-Saved! Opened: <strong id="opened-total-label">0</strong> days &nbsp;•&nbsp; Unlocks daily at 00:00:00 GMT (British Winter Time) &nbsp;•&nbsp; Click any opened door to bounce &amp; squish your toy again!
+    </div>
+  </div>
+</div>
+
+<!-- SPRING-SQUISHY STAGE MODAL -->
+<div class="modal-backdrop" id="stage-modal">
+  <div class="stage-card">
+    <div class="stage-day-badge" id="stage-day-badge">DAY 1</div>
+    <h2 class="stage-title" id="stage-squishy-name">Peppermint Snowman</h2>
+    <div class="stage-rarity" id="stage-rarity">★ Cozy Holiday Squishy ★</div>
+
+    <canvas id="spring-canvas" width="400" height="330"></canvas>
+
+    <div class="stage-hint">👆 Grab, stretch &amp; fling the squishy on its spring — or tap it to squish!</div>
+
+    <div class="stage-actions">
+      <button class="fun-btn btn-squish" id="btn-stage-squish" type="button">🫧 SQUISH!</button>
+      <button class="fun-btn btn-boing" id="btn-stage-boing" type="button">🌀 BOING!</button>
+      <button class="fun-btn btn-close" id="btn-stage-close" type="button">Back to Calendar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MENU / OPTIONS MODAL -->
+<div class="modal-backdrop" id="menu-modal">
+  <div class="menu-card">
+    <div class="menu-header">
+      <h2>⚙️ Calendar Menu &amp; Options</h2>
+      <button class="x-btn" id="btn-close-menu" type="button">✕</button>
+    </div>
+
+    <div class="menu-row">
+      <div>
+        <strong>🔊 Sound Effects</strong>
+        <small>Spring boings, soft squishes, door pops &amp; jingles</small>
+      </div>
+      <button class="ui-btn" id="btn-sound-toggle" type="button">ON</button>
+    </div>
+
+    <div class="menu-row">
+      <div>
+        <strong>🔭 Peek Any Day Number</strong>
+        <small>Type any giant number (like 1000000002) to browse forever!</small>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <input type="text" id="peek-input" class="peek-input" placeholder="e.g. 1000000002" inputmode="numeric">
+        <button class="ui-btn" id="btn-peek-go" type="button">Go</button>
+      </div>
+    </div>
+
+    <div class="menu-row">
+      <div>
+        <strong>🎅 Test Next Day (Demo)</strong>
+        <small>Unlock tomorrow's door right now without waiting for midnight GMT</small>
+      </div>
+      <button class="ui-btn green" id="btn-test-next" type="button">Unlock Next Day</button>
+    </div>
+
+    <div class="menu-row">
+      <div>
+        <strong>🔄 Reset Calendar</strong>
+        <small>Clear your saved progress and start fresh at Day 1</small>
+      </div>
+      <button class="danger-btn" id="btn-reset" type="button">Reset Calendar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. SAFE STRING-BASED INFINITE INTEGER MATH (NO BIGINT!)
+     Supports arbitrary-precision integers (Day 1 to Day ∞)
+     ========================================================= */
+  function cleanIntStr(s) {
+    var str = String(s || '0').replace(/[^0-9]/g, '').replace(/^0+/, '');
+    return str === '' ? '0' : str;
+  }
+
+  function cmpStr(a, b) {
+    a = cleanIntStr(a);
+    b = cleanIntStr(b);
+    if (a.length !== b.length) return a.length < b.length ? -1 : 1;
+    if (a === b) return 0;
+    return a < b ? -1 : 1;
+  }
+
+  function addStr(a, b) {
+    a = cleanIntStr(a);
+    b = cleanIntStr(b);
+    var i = a.length - 1;
+    var j = b.length - 1;
+    var carry = 0;
+    var out = '';
+    while (i >= 0 || j >= 0 || carry > 0) {
+      var da = i >= 0 ? (a.charCodeAt(i) - 48) : 0;
+      var db = j >= 0 ? (b.charCodeAt(j) - 48) : 0;
+      var sum = da + db + carry;
+      out = String(sum % 10) + out;
+      carry = Math.floor(sum / 10);
+      i--;
+      j--;
+    }
+    return cleanIntStr(out);
+  }
+
+  // Assumes a >= b; clamps at '0' if a <= b
+  function subStr(a, b) {
+    a = cleanIntStr(a);
+    b = cleanIntStr(b);
+    if (cmpStr(a, b) <= 0) return '0';
+    var i = a.length - 1;
+    var j = b.length - 1;
+    var borrow = 0;
+    var out = '';
+    while (i >= 0) {
+      var da = (a.charCodeAt(i) - 48) - borrow;
+      var db = j >= 0 ? (b.charCodeAt(j) - 48) : 0;
+      if (da < db) {
+        da += 10;
+        borrow = 1;
+      } else {
+        borrow = 0;
+      }
+      out = String(da - db) + out;
+      i--;
+      j--;
+    }
+    return cleanIntStr(out);
+  }
+
+  function divModSmall(numStr, divisor) {
+    numStr = cleanIntStr(numStr);
+    var q = '';
+    var rem = 0;
+    for (var i = 0; i < numStr.length; i++) {
+      rem = rem * 10 + (numStr.charCodeAt(i) - 48);
+      var digit = Math.floor(rem / divisor);
+      q += String(digit);
+      rem = rem % divisor;
+    }
+    return { q: cleanIntStr(q), r: rem };
+  }
+
+  function mulSmall(numStr, factor) {
+    numStr = cleanIntStr(numStr);
+    if (numStr === '0' || factor === 0) return '0';
+    var carry = 0;
+    var out = '';
+    for (var i = numStr.length - 1; i >= 0; i--) {
+      var prod = (numStr.charCodeAt(i) - 48) * factor + carry;
+      out = String(prod % 10) + out;
+      carry = Math.floor(prod / 10);
+    }
+    while (carry > 0) {
+      out = String(carry % 10) + out;
+      carry = Math.floor(carry / 10);
+    }
+    return cleanIntStr(out);
+  }
+
+  function formatWithCommas(numStr) {
+    return cleanIntStr(numStr).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function hashDayString(dayStr) {
+    var h = 2166136261;
+    var str = 'XMAS-DAY-' + cleanIntStr(dayStr);
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function makeRng(dayStr) {
+    var s = hashDayString(dayStr);
+    return function () {
+      s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* =========================================================
+     2. BRITISH WINTER TIME (GMT / UTC+0) CLOCK HELPERS
+     ========================================================= */
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  // Strictly returns today's YYYY-MM-DD date in British Winter Time (GMT / UTC+0)
+  function getTodayGMTDateString(dateObj) {
+    var d = dateObj || new Date();
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+
+  // Formats live HH:MM:SS GMT clock string
+  function getLiveGMTClockString(dateObj) {
+    var d = dateObj || new Date();
+    return pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds()) + ' GMT';
+  }
+
+  // Computes exact milliseconds remaining until next 00:00:00 GMT (British Winter Time)
+  function getMsUntilNextGMTMidnight(now) {
+    var nextMidnightUTC = Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate() + 1,
+      0, 0, 0
+    );
+    return Math.max(0, nextMidnightUTC - now.getTime());
+  }
+
+  /* =========================================================
+     3. GARLAND LIGHTS & FALLING SNOW ANIMATION
+     ========================================================= */
+  var garlandBar = document.getElementById('garland-bar');
+  for (var g = 0; g < 18; g++) {
+    var bulb = document.createElement('div');
+    bulb.className = 'fairy-bulb';
+    garlandBar.appendChild(bulb);
+  }
+
+  var snowCanvas = document.getElementById('snow-canvas');
+  var snowCtx = snowCanvas.getContext('2d');
+  var flakes = [];
+
+  function initSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    flakes = [];
+    for (var i = 0; i < 68; i++) {
+      flakes.push({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.6 + 1.1,
+        vy: Math.random() * 1.0 + 0.35,
+        vx: (Math.random() - 0.5) * 0.45,
+        a: Math.random() * 0.6 + 0.3
+      });
+    }
+  }
+
+  function animateSnow() {
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.y * 0.015) * 0.28;
+      if (f.y > snowCanvas.height + 6) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width + 6) f.x = -6;
+      if (f.x < -6) f.x = snowCanvas.width + 6;
+      snowCtx.fillStyle = 'rgba(255, 255, 255, ' + f.a + ')';
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fill();
+    }
+    requestAnimationFrame(animateSnow);
+  }
+  window.addEventListener('resize', initSnow);
+  initSnow();
+  animateSnow();
+
+  /* =========================================================
+     4. WEB AUDIO SYNTHESIZER (DOOR, BOING, SQUISH, JINGLE, KNOCK)
+     ========================================================= */
+  var audioCtx = null;
+
+  function getAudio() {
+    if (!state.sound) return null;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function playSound(type) {
+    var ctx = getAudio();
+    if (!ctx) return;
+    try {
+      var now = ctx.currentTime;
+
+      if (type === 'door') {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(540, now + 0.14);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.17);
+      } else if (type === 'boing') {
+        var oscB = ctx.createOscillator();
+        var lfo = ctx.createOscillator();
+        var lfoG = ctx.createGain();
+        var gainB = ctx.createGain();
+        oscB.type = 'sine';
+        oscB.frequency.setValueAtTime(150, now);
+        oscB.frequency.exponentialRampToValueAtTime(420, now + 0.18);
+        oscB.frequency.exponentialRampToValueAtTime(240, now + 0.65);
+        lfo.type = 'sine';
+        lfo.frequency.setValueAtTime(18, now);
+        lfoG.gain.setValueAtTime(55, now);
+        lfoG.gain.exponentialRampToValueAtTime(4, now + 0.65);
+        lfo.connect(lfoG); lfoG.connect(oscB.frequency);
+        gainB.gain.setValueAtTime(0.3, now);
+        gainB.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+        oscB.connect(gainB); gainB.connect(ctx.destination);
+        oscB.start(now); lfo.start(now);
+        oscB.stop(now + 0.72); lfo.stop(now + 0.72);
+      } else if (type === 'squish') {
+        var oscS = ctx.createOscillator();
+        var gainS = ctx.createGain();
+        oscS.type = 'sine';
+        var base = 330 + Math.random() * 140;
+        oscS.frequency.setValueAtTime(base, now);
+        oscS.frequency.exponentialRampToValueAtTime(base * 1.85, now + 0.07);
+        oscS.frequency.exponentialRampToValueAtTime(base * 0.85, now + 0.16);
+        gainS.gain.setValueAtTime(0.22, now);
+        gainS.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        oscS.connect(gainS); gainS.connect(ctx.destination);
+        oscS.start(now); oscS.stop(now + 0.19);
+      } else if (type === 'jingle') {
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        for (var n = 0; n < notes.length; n++) {
+          var oJ = ctx.createOscillator();
+          var gJ = ctx.createGain();
+          var t = now + n * 0.07;
+          oJ.type = 'triangle';
+          oJ.frequency.setValueAtTime(notes[n], t);
+          gJ.gain.setValueAtTime(0.13, t);
+          gJ.gain.exponentialRampToValueAtTime(0.001, t + 0.44);
+          oJ.connect(gJ); gJ.connect(ctx.destination);
+          oJ.start(t); oJ.stop(t + 0.45);
+        }
+      } else if (type === 'knock') {
+        var delays = [0, 0.1];
+        for (var k = 0; k < delays.length; k++) {
+          var oK = ctx.createOscillator();
+          var gK = ctx.createGain();
+          var tk = now + delays[k];
+          oK.type = 'sine';
+          oK.frequency.setValueAtTime(140, tk);
+          oK.frequency.exponentialRampToValueAtTime(60, tk + 0.06);
+          gK.gain.setValueAtTime(0.22, tk);
+          gK.gain.exponentialRampToValueAtTime(0.001, tk + 0.07);
+          oK.connect(gK); gK.connect(ctx.destination);
+          oK.start(tk); oK.stop(tk + 0.08);
+        }
+      }
+    } catch (e) {}
+  }
+
+  /* =========================================================
+     5. STATE & LOCALSTORAGE AUTO-SAVE SYSTEM (GMT DATES)
+     ========================================================= */
+  var SAVE_KEY = 'infiniteChristmasSquishyAdvent_v2';
+  var state = {
+    openedCount: '0',
+    lastOpenedDateGMT: null,
+    totalSquishes: 0,
+    sound: true
+  };
+  var currentPage = '1';
+
+  function canOpenTodayGMT() {
+    return state.lastOpenedDateGMT !== getTodayGMTDateString();
+  }
+
+  function getPageForDay(dayStr) {
+    var dm = divModSmall(subStr(dayStr, '1'), 24);
+    return addStr(dm.q, '1');
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        state.openedCount = cleanIntStr(parsed.openedCount || '0');
+        // Backwards compatible with older lastOpenedDate key if present
+        state.lastOpenedDateGMT = parsed.lastOpenedDateGMT || parsed.lastOpenedDate || null;
+        state.totalSquishes = Number(parsed.totalSquishes || 0);
+        state.sound = parsed.sound !== undefined ? Boolean(parsed.sound) : true;
+      }
+    } catch (e) {}
+    var focusDay = canOpenTodayGMT()
+      ? addStr(state.openedCount, '1')
+      : (cmpStr(state.openedCount, '0') > 0 ? state.openedCount : '1');
+    currentPage = getPageForDay(focusDay);
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        openedCount: state.openedCount,
+        lastOpenedDateGMT: state.lastOpenedDateGMT,
+        totalSquishes: state.totalSquishes,
+        sound: state.sound
+      }));
+    } catch (e) {}
+  }
+
+  /* =========================================================
+     6. PROCEDURAL CHRISTMAS SQUISHY GENERATOR & RENDERER
+     ========================================================= */
+  var SQUISHY_TYPES = [
+    { id: 'snowman',     label: 'Snowman',     colors: ['#f8fcff', '#e8f7ff', '#fff5f8'] },
+    { id: 'gingerbread', label: 'Gingerbread', colors: ['#c67d3b', '#b56a2c', '#d48d4a'] },
+    { id: 'reindeer',    label: 'Reindeer',    colors: ['#b07244', '#c98a5b', '#935c34'] },
+    { id: 'santa',       label: 'Santa Blob',  colors: ['#ffe0cc', '#f4c7a8', '#ffdfc4'] },
+    { id: 'tree',        label: 'Pine Tree',   colors: ['#2d936c', '#38b000', '#248232'] },
+    { id: 'penguin',     label: 'Penguin',     colors: ['#4361ee', '#3a86ff', '#4a4e69'] },
+    { id: 'cocoa',       label: 'Hot Cocoa',   colors: ['#e63946', '#2a9d8f', '#f4a261'] },
+    { id: 'present',     label: 'Gift Box',    colors: ['#ef476f', '#06d6a0', '#8338ec'] },
+    { id: 'candycat',    label: 'Candy Cat',   colors: ['#ffccd5', '#fff0f3', '#bde0fe'] },
+    { id: 'bear',        label: 'Polar Puff',  colors: ['#fdfdff', '#edf6f9', '#fff1e6'] },
+    { id: 'elf',         label: 'Jolly Elf',   colors: ['#ffd8be', '#f7cba8', '#ffdfc4'] },
+    { id: 'star',        label: 'Starlight',   colors: ['#ffd166', '#ffe66d', '#ffbe0b'] }
+  ];
+
+  var ADJECTIVES = [
+    'Peppermint', 'Jolly', 'Frosted', 'Cozy', 'Twinkling', 'Sugarplum',
+    'Snowy', 'Tinsel', 'Cinnamon', 'Sparkly', 'Mochi', 'Marshmallow',
+    'Mistletoe', 'Winter', 'Gingery', 'Starry', 'Chilly', 'Holly'
+  ];
+
+  var ACCENTS = ['#e63946', '#2a9d8f', '#ffb703', '#ff4d6d', '#4cc9f0', '#9b5de5', '#38b000'];
+
+  var RARITIES = [
+    { name: 'Cozy Holiday Squishy',  color: '#ffe8a3', stars: '★' },
+    { name: 'Jolly Special Squishy', color: '#80ed99', stars: '★★' },
+    { name: 'Frosty Rare Squishy',   color: '#4cc9f0', stars: '★★★' },
+    { name: 'Golden Epic Squishy',   color: '#ffd166', stars: '★★★★' },
+    { name: 'North Pole Mythic!',    color: '#ff70a6', stars: '✦✦✦✦✦' }
+  ];
+
+  function getSquishyForDay(dayStr) {
+    dayStr = cleanIntStr(dayStr);
+    var rng = makeRng(dayStr);
+    var typeIdx = dayStr === '1' ? 0 : Math.floor(rng() * SQUISHY_TYPES.length);
+    var type = SQUISHY_TYPES[typeIdx];
+    var adj = ADJECTIVES[Math.floor(rng() * ADJECTIVES.length)];
+    var bodyColor = type.colors[Math.floor(rng() * type.colors.length)];
+    var accent = ACCENTS[Math.floor(rng() * ACCENTS.length)];
+    var cheek = rng() > 0.5 ? 'rgba(255, 105, 135, 0.55)' : 'rgba(255, 138, 128, 0.55)';
+
+    var rRoll = rng();
+    if (divModSmall(dayStr, 25).r === 0) rRoll = Math.max(rRoll, 0.96);
+    else if (divModSmall(dayStr, 10).r === 0) rRoll = Math.max(rRoll, 0.85);
+
+    var rarity = RARITIES[0];
+    if (rRoll > 0.95) rarity = RARITIES[4];
+    else if (rRoll > 0.84) rarity = RARITIES[3];
+    else if (rRoll > 0.65) rarity = RARITIES[2];
+    else if (rRoll > 0.38) rarity = RARITIES[1];
+
+    return {
+      day: dayStr,
+      typeId: type.id,
+      name: adj + ' ' + type.label,
+      bodyColor: bodyColor,
+      accent: accent,
+      cheekColor: cheek,
+      rarity: rarity,
+      springGold: rarity === RARITIES[3] || rarity === RARITIES[4]
+    };
+  }
+
+  // Cross-browser safe rounded rectangle path helper
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
+  function shadeColor(hex, percent) {
+    var num = parseInt(hex.replace('#', ''), 16);
+    var amt = Math.round(2.55 * percent);
+    var R = Math.min(255, Math.max(0, (num >> 16) + amt));
+    var G = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amt));
+    var B = Math.min(255, Math.max(0, (num & 0x0000FF) + amt));
+    return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+  }
+
+  function drawSquishyCharacter(ctx, sq, isSquished, blink) {
+    ctx.save();
+
+    if (sq.typeId === 'star') {
+      ctx.beginPath();
+      var spikes = 5, outer = 64, inner = 36;
+      for (var i = 0; i < spikes * 2; i++) {
+        var r = i % 2 === 0 ? outer : inner;
+        var a = (i * Math.PI) / spikes - Math.PI / 2;
+        var px = Math.cos(a) * r;
+        var py = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 20;
+      ctx.strokeStyle = sq.bodyColor;
+      ctx.stroke();
+      ctx.fillStyle = sq.bodyColor;
+      ctx.fill();
+    } else if (sq.typeId === 'tree') {
+      ctx.fillStyle = sq.bodyColor;
+      ctx.beginPath();
+      ctx.moveTo(0, -66);
+      ctx.bezierCurveTo(38, -26, 60, 10, 60, 42);
+      ctx.bezierCurveTo(60, 60, -60, 60, -60, 42);
+      ctx.bezierCurveTo(-60, 10, -38, -26, 0, -66);
+      ctx.closePath();
+      ctx.fill();
+      var orns = [[-22, 32, '#ff4d6d'], [24, 34, '#ffd166'], [0, 44, '#4cc9f0'], [-16, -22, '#ffd166'], [18, -18, '#ff4d6d']];
+      for (var o = 0; o < orns.length; o++) {
+        ctx.fillStyle = orns[o][2];
+        ctx.beginPath(); ctx.arc(orns[o][0], orns[o][1], 6, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#ffd166';
+      ctx.beginPath(); ctx.arc(0, -70, 11, 0, Math.PI * 2); ctx.fill();
+    } else if (sq.typeId === 'present') {
+      ctx.fillStyle = sq.bodyColor;
+      drawRoundRect(ctx, -56, -50, 112, 104, 30);
+      ctx.fill();
+      ctx.fillStyle = sq.accent;
+      ctx.fillRect(-10, -50, 20, 104);
+      ctx.fillRect(-56, -8, 112, 18);
+      ctx.beginPath();
+      ctx.ellipse(-18, -56, 18, 11, -0.35, 0, Math.PI * 2);
+      ctx.ellipse(18, -56, 18, 11, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff3b0';
+      ctx.beginPath(); ctx.arc(0, -53, 8, 0, Math.PI * 2); ctx.fill();
+    } else {
+      if (sq.typeId === 'reindeer') {
+        ctx.strokeStyle = '#6f4518';
+        ctx.lineWidth = 9;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-26, -45); ctx.lineTo(-42, -76);
+        ctx.moveTo(-34, -60); ctx.lineTo(-52, -62);
+        ctx.moveTo(26, -45); ctx.lineTo(42, -76);
+        ctx.moveTo(34, -60); ctx.lineTo(52, -62);
+        ctx.stroke();
+      }
+      if (sq.typeId === 'bear') {
+        ctx.fillStyle = sq.bodyColor;
+        ctx.beginPath(); ctx.arc(-42, -42, 18, 0, Math.PI * 2); ctx.arc(42, -42, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 160, 180, 0.45)';
+        ctx.beginPath(); ctx.arc(-42, -42, 9, 0, Math.PI * 2); ctx.arc(42, -42, 9, 0, Math.PI * 2); ctx.fill();
+      }
+      if (sq.typeId === 'candycat') {
+        ctx.fillStyle = sq.bodyColor;
+        ctx.beginPath(); ctx.moveTo(-48, -28); ctx.lineTo(-42, -68); ctx.lineTo(-14, -46); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(48, -28); ctx.lineTo(42, -68); ctx.lineTo(14, -46); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ff758f';
+        ctx.beginPath(); ctx.moveTo(-42, -34); ctx.lineTo(-39, -56); ctx.lineTo(-22, -44); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(42, -34); ctx.lineTo(39, -56); ctx.lineTo(22, -44); ctx.closePath(); ctx.fill();
+      }
+      if (sq.typeId === 'cocoa') {
+        ctx.strokeStyle = sq.bodyColor;
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.arc(54, 4, 20, -Math.PI * 0.45, Math.PI * 0.45);
+        ctx.stroke();
+      }
+
+      var grad = ctx.createRadialGradient(-20, -24, 8, 0, 8, 76);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.22, sq.bodyColor);
+      grad.addColorStop(1, shadeColor(sq.bodyColor, -22));
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, -56);
+      ctx.bezierCurveTo(50, -56, 66, -10, 64, 24);
+      ctx.bezierCurveTo(62, 56, 32, 58, 0, 58);
+      ctx.bezierCurveTo(-32, 58, -62, 56, -64, 24);
+      ctx.bezierCurveTo(-66, -10, -50, -56, 0, -56);
+      ctx.closePath();
+      ctx.fill();
+
+      if (sq.typeId === 'penguin') {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.ellipse(0, 14, 42, 38, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = sq.accent; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(0, -8, 56, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+        ctx.fillStyle = sq.accent;
+        ctx.beginPath(); ctx.arc(-56, -4, 14, 0, Math.PI * 2); ctx.arc(56, -4, 14, 0, Math.PI * 2); ctx.fill();
+      }
+      if (sq.typeId === 'gingerbread') {
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-40, -30); ctx.quadraticCurveTo(-20, -20, 0, -30); ctx.quadraticCurveTo(20, -40, 40, -30);
+        ctx.stroke();
+        ctx.fillStyle = '#e63946'; ctx.beginPath(); ctx.arc(0, 26, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#38b000'; ctx.beginPath(); ctx.arc(0, 42, 6, 0, Math.PI * 2); ctx.fill();
+      }
+      if (sq.typeId === 'cocoa') {
+        ctx.fillStyle = '#fffdf9';
+        ctx.beginPath();
+        ctx.arc(-28, -48, 18, 0, Math.PI * 2);
+        ctx.arc(0, -56, 22, 0, Math.PI * 2);
+        ctx.arc(28, -48, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#e63946'; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(22, -55); ctx.lineTo(36, -82); ctx.stroke();
+      }
+      if (sq.typeId === 'santa') {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(-22, 26, 18, 0, Math.PI * 2);
+        ctx.arc(0, 34, 22, 0, Math.PI * 2);
+        ctx.arc(22, 26, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#d90429';
+        ctx.beginPath();
+        ctx.moveTo(-46, -34); ctx.quadraticCurveTo(0, -95, 44, -68); ctx.lineTo(46, -34); ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        drawRoundRect(ctx, -50, -42, 100, 16, 8); ctx.fill();
+        ctx.beginPath(); ctx.arc(46, -68, 11, 0, Math.PI * 2); ctx.fill();
+      }
+      if (sq.typeId === 'elf') {
+        ctx.fillStyle = '#2d936c';
+        ctx.beginPath();
+        ctx.moveTo(-48, -32); ctx.quadraticCurveTo(-5, -96, 52, -74); ctx.lineTo(48, -32); ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#e63946';
+        drawRoundRect(ctx, -52, -40, 104, 15, 7); ctx.fill();
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath(); ctx.arc(52, -74, 10, 0, Math.PI * 2); ctx.fill();
+      }
+      if (sq.typeId === 'snowman' || sq.typeId === 'bear') {
+        ctx.fillStyle = sq.accent;
+        drawRoundRect(ctx, -52, 24, 104, 16, 8); ctx.fill();
+        drawRoundRect(ctx, 18, 32, 18, 28, 6); ctx.fill();
+      }
+      if (sq.typeId === 'snowman') {
+        ctx.fillStyle = '#22223b';
+        drawRoundRect(ctx, -38, -58, 76, 10, 5); ctx.fill();
+        drawRoundRect(ctx, -26, -86, 52, 32, 6); ctx.fill();
+        ctx.fillStyle = '#e63946';
+        ctx.fillRect(-26, -64, 52, 7);
+      }
+      if (sq.typeId === 'candycat') {
+        ctx.fillStyle = '#e63946';
+        ctx.fillRect(-10, -52, 6, 14);
+        ctx.fillRect(4, -52, 6, 14);
+      }
+    }
+
+    // Glossy jelly shine
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+    ctx.beginPath();
+    ctx.ellipse(-24, -22, 16, 8, -0.55, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Kawaii Face
+    var faceY = sq.typeId === 'tree' ? 8 : 2;
+    ctx.fillStyle = sq.cheekColor;
+    ctx.beginPath();
+    ctx.ellipse(-30, faceY + 11, 10, 6, 0, 0, Math.PI * 2);
+    ctx.ellipse(30, faceY + 11, 10, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = '#1f1621';
+    ctx.fillStyle = '#1f1621';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    if (isSquished || blink) {
+      // Happy squeezed eyes (^ ^)
+      ctx.beginPath(); ctx.arc(-20, faceY, 7, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+      ctx.beginPath(); ctx.arc(20, faceY, 7, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(-20, faceY, 6.5, 0, Math.PI * 2);
+      ctx.arc(20, faceY, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-22, faceY - 2.5, 2.5, 0, Math.PI * 2);
+      ctx.arc(18, faceY - 2.5, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (sq.typeId === 'reindeer') {
+      ctx.fillStyle = '#ff0a2b';
+      ctx.shadowColor = '#ff0a2b';
+      ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(0, faceY + 7, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    } else if (sq.typeId === 'snowman') {
+      ctx.fillStyle = '#ff7b00';
+      ctx.beginPath(); ctx.moveTo(0, faceY + 2); ctx.lineTo(18, faceY + 7); ctx.lineTo(0, faceY + 11); ctx.closePath(); ctx.fill();
+    } else if (sq.typeId === 'penguin') {
+      ctx.fillStyle = '#ffb703';
+      ctx.beginPath(); ctx.moveTo(-7, faceY + 4); ctx.lineTo(7, faceY + 4); ctx.lineTo(0, faceY + 13); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.strokeStyle = '#2b1b24';
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      if (isSquished) {
+        ctx.arc(0, faceY + 9, 6, 0, Math.PI);
+      } else {
+        ctx.moveTo(-7, faceY + 8);
+        ctx.quadraticCurveTo(0, faceY + 15, 7, faceY + 8);
+      }
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawMetalSpring(ctx, ax, ay, bx, by, coils, width, isGold) {
+    var dx = bx - ax;
+    var dy = by - ay;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ux = dx / len;
+    var uy = dy / len;
+    var nx = -uy;
+    var ny = ux;
+    var dynW = Math.max(10, Math.min(width + 6, width * (170 / Math.max(len, 80))));
+    var steps = coils * 16;
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    function pass(color, lw, offY) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      for (var i = 0; i <= steps; i++) {
+        var t = i / steps;
+        var env = Math.sin(Math.min(1, t * 8) * Math.PI * 0.5) * Math.sin(Math.min(1, (1 - t) * 8) * Math.PI * 0.5);
+        var wave = Math.sin(t * coils * Math.PI * 2) * dynW * env;
+        var px = ax + dx * t + nx * wave;
+        var py = ay + dy * t + ny * wave + offY;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    pass('rgba(0, 0, 0, 0.45)', 9, 4);
+    pass(isGold ? '#b5832d' : '#7d8597', 7, 0);
+    pass(isGold ? '#ffe8a3' : '#edf2f4', 2.6, -1.5);
+    ctx.restore();
+  }
+
+  /* =========================================================
+     7. SPRING-SQUISHY STAGE PHYSICS & INTERACTION
+     ========================================================= */
+  var springCanvas = document.getElementById('spring-canvas');
+  var sCtx = springCanvas.getContext('2d');
+  var activeSquishy = null;
+  var stageRaf = null;
+  var sparkles = [];
+
+  var phys = {
+    anchorX: 200,
+    anchorY: 316,
+    restX: 200,
+    restY: 145,
+    x: 200,
+    y: 300,
+    vx: 0,
+    vy: 0,
+    squish: 0,
+    squishV: 0,
+    dragging: false,
+    dragOffX: 0,
+    dragOffY: 0,
+    blinkTimer: 0
+  };
+
+  function spawnBurst(x, y, count) {
+    var colors = ['#ffd166', '#ff4d6d', '#ffffff', '#4cc9f0', '#80ed99'];
+    for (var i = 0; i < count; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var sp = Math.random() * 6 + 2;
+      sparkles.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 2,
+        size: Math.random() * 5 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      });
+    }
+  }
+
+  function openStage(dayStr, isFreshOpen) {
+    activeSquishy = getSquishyForDay(dayStr);
+    document.getElementById('stage-day-badge').textContent = 'DAY ' + formatWithCommas(dayStr);
+    document.getElementById('stage-squishy-name').textContent = activeSquishy.name;
+    var rarEl = document.getElementById('stage-rarity');
+    rarEl.textContent = activeSquishy.rarity.stars + ' ' + activeSquishy.rarity.name + ' ' + activeSquishy.rarity.stars;
+    rarEl.style.color = activeSquishy.rarity.color;
+
+    // Launch spring-out from inside the open door box
+    phys.x = phys.anchorX;
+    phys.y = phys.anchorY - 12;
+    phys.vx = (Math.random() - 0.5) * 14;
+    phys.vy = -34;
+    phys.squish = -0.3;
+    phys.squishV = 0.14;
+    phys.dragging = false;
+    sparkles = [];
+
+    spawnBurst(200, 190, isFreshOpen ? 36 : 16);
+    playSound('boing');
+    if (isFreshOpen) setTimeout(function () { playSound('jingle'); }, 140);
+
+    document.getElementById('stage-modal').classList.add('open');
+    if (!stageRaf) stageRaf = requestAnimationFrame(renderSpringStage);
+  }
+
+  function closeStage() {
+    document.getElementById('stage-modal').classList.remove('open');
+    if (stageRaf) {
+      cancelAnimationFrame(stageRaf);
+      stageRaf = null;
+    }
+  }
+
+  function pokeSquishy() {
+    phys.squish = 0.38;
+    phys.squishV = -0.05;
+    phys.vy += 8;
+    phys.vx += (Math.random() - 0.5) * 10;
+    state.totalSquishes++;
+    document.getElementById('squish-count').textContent = state.totalSquishes.toLocaleString();
+    saveState();
+    playSound('squish');
+    spawnBurst(phys.x, phys.y, 10);
+  }
+
+  function boingSquishy() {
+    phys.vy -= 24;
+    phys.vx += (Math.random() - 0.5) * 18;
+    phys.squish = -0.28;
+    playSound('boing');
+    spawnBurst(phys.x, phys.y + 30, 12);
+  }
+
+  function getCanvasPt(e) {
+    var rect = springCanvas.getBoundingClientRect();
+    var cx = e.touches ? e.touches[0].clientX : e.clientX;
+    var cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (cx - rect.left) * (springCanvas.width / rect.width),
+      y: (cy - rect.top) * (springCanvas.height / rect.height)
+    };
+  }
+
+  function onStageDown(e) {
+    e.preventDefault();
+    var pt = getCanvasPt(e);
+    var dist = Math.sqrt(Math.pow(pt.x - phys.x, 2) + Math.pow(pt.y - phys.y, 2));
+    if (dist < 84) {
+      phys.dragging = true;
+      phys.dragOffX = phys.x - pt.x;
+      phys.dragOffY = phys.y - pt.y;
+      pokeSquishy();
+    } else {
+      boingSquishy();
+    }
+  }
+
+  function onStageMove(e) {
+    if (!phys.dragging) return;
+    e.preventDefault();
+    var pt = getCanvasPt(e);
+    phys.x = Math.max(60, Math.min(340, pt.x + phys.dragOffX));
+    phys.y = Math.max(55, Math.min(275, pt.y + phys.dragOffY));
+    phys.vx = 0;
+    phys.vy = 0;
+    phys.squish = 0.22;
+  }
+
+  function onStageUp() {
+    if (!phys.dragging) return;
+    phys.dragging = false;
+    playSound('boing');
+  }
+
+  springCanvas.addEventListener('mousedown', onStageDown);
+  window.addEventListener('mousemove', onStageMove);
+  window.addEventListener('mouseup', onStageUp);
+  springCanvas.addEventListener('touchstart', onStageDown, { passive: false });
+  window.addEventListener('touchmove', onStageMove, { passive: false });
+  window.addEventListener('touchend', onStageUp);
+
+  function renderSpringStage() {
+    sCtx.clearRect(0, 0, springCanvas.width, springCanvas.height);
+
+    if (!phys.dragging) {
+      var k = 0.085;
+      var damp = 0.89;
+      phys.vx = (phys.vx + (phys.restX - phys.x) * k) * damp;
+      phys.vy = (phys.vy + (phys.restY - phys.y) * k) * damp;
+      phys.x += phys.vx;
+      phys.y += phys.vy;
+    }
+
+    phys.squishV = (phys.squishV + (0 - phys.squish) * 0.22) * 0.78;
+    phys.squish += phys.squishV;
+
+    phys.blinkTimer = (phys.blinkTimer + 1) % 220;
+    var isBlinking = phys.blinkTimer > 210;
+
+    // Open numbered advent door box at bottom
+    sCtx.fillStyle = '#380d15';
+    sCtx.strokeStyle = '#e6b85c';
+    sCtx.lineWidth = 4;
+    drawRoundRect(sCtx, 110, 290, 180, 44, 12);
+    sCtx.fill();
+    sCtx.stroke();
+
+    // Dark spring socket
+    sCtx.fillStyle = '#120407';
+    sCtx.beginPath();
+    sCtx.ellipse(phys.anchorX, phys.anchorY - 6, 42, 10, 0, 0, Math.PI * 2);
+    sCtx.fill();
+
+    // Shiny coiled spring
+    drawMetalSpring(sCtx, phys.anchorX, phys.anchorY - 6, phys.x, phys.y + 42, 10, 22, activeSquishy.springGold);
+
+    // Squishy with jelly squash & stretch
+    var velStretch = Math.max(-0.22, Math.min(0.22, -phys.vy * 0.012));
+    var totalSquish = phys.squish - velStretch;
+    var scaleX = 1 + totalSquish;
+    var scaleY = 1 - totalSquish * 0.85;
+    var tilt = (phys.x - phys.anchorX) * 0.0028 + phys.vx * 0.012;
+
+    sCtx.save();
+    sCtx.translate(phys.x, phys.y);
+    sCtx.rotate(tilt);
+    sCtx.scale(scaleX, scaleY);
+    drawSquishyCharacter(sCtx, activeSquishy, phys.squish > 0.14 || phys.dragging, isBlinking);
+    sCtx.restore();
+
+    // Sparkles
+    for (var i = sparkles.length - 1; i >= 0; i--) {
+      var p = sparkles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.15;
+      p.life -= 0.025;
+      if (p.life <= 0) { sparkles.splice(i, 1); continue; }
+      sCtx.globalAlpha = p.life;
+      sCtx.fillStyle = p.color;
+      sCtx.beginPath();
+      sCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      sCtx.fill();
+      sCtx.globalAlpha = 1;
+    }
+
+    stageRaf = requestAnimationFrame(renderSpringStage);
+  }
+
+  /* =========================================================
+     8. CALENDAR GRID RENDERING & DOOR INTERACTION
+     ========================================================= */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3000);
+  }
+
+  function drawMiniPreview(canvas, sq) {
+    var ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawMetalSpring(ctx, 60, 118, 60, 72, 5, 10, sq.springGold);
+    ctx.save();
+    ctx.translate(60, 52);
+    ctx.scale(0.52, 0.52);
+    drawSquishyCharacter(ctx, sq, false, false);
+    ctx.restore();
+  }
+
+  var DOOR_DECORS = ['❄️', '⭐', '🎄', '🔔', '🎁', '✨'];
+
+  function renderCalendar() {
+    var grid = document.getElementById('door-grid');
+    grid.innerHTML = '';
+
+    var pageMinusOne = subStr(currentPage, '1');
+    var startDay = addStr(mulSmall(pageMinusOne, 24), '1');
+    var endDay = addStr(startDay, '23');
+    var nextDoor = addStr(state.openedCount, '1');
+    var readyToday = canOpenTodayGMT();
+
+    document.getElementById('page-range-label').textContent =
+      'Days ' + formatWithCommas(startDay) + ' – ' + formatWithCommas(endDay);
+    document.getElementById('btn-prev').disabled = cmpStr(currentPage, '1') <= 0;
+    document.getElementById('opened-total-label').textContent = formatWithCommas(state.openedCount);
+    document.getElementById('squish-count').textContent = state.totalSquishes.toLocaleString();
+
+    for (var i = 0; i < 24; i++) {
+      var dayStr = addStr(startDay, String(i));
+      var isOpened = cmpStr(dayStr, state.openedCount) <= 0;
+      var isReady = (dayStr === nextDoor) && readyToday;
+
+      var slot = document.createElement('div');
+      slot.className = 'door-slot pat-' + (i % 4) + ' ' + (isOpened ? 'opened' : (isReady ? 'ready' : 'locked'));
+
+      var interior = document.createElement('div');
+      interior.className = 'door-interior';
+      if (isOpened) {
+        var mini = document.createElement('canvas');
+        mini.className = 'mini-canvas';
+        mini.width = 120;
+        mini.height = 120;
+        drawMiniPreview(mini, getSquishyForDay(dayStr));
+        interior.appendChild(mini);
+      }
+      slot.appendChild(interior);
+
+      var leaf = document.createElement('div');
+      leaf.className = 'door-leaf';
+
+      var numText = formatWithCommas(dayStr);
+      var fontSize = '26px';
+      if (numText.length > 11) fontSize = '11px';
+      else if (numText.length > 8) fontSize = '13px';
+      else if (numText.length > 5) fontSize = '17px';
+      else if (numText.length > 3) fontSize = '21px';
+
+      var badgeHtml = isReady
+        ? '<div class="door-badge">CLICK ME!</div>'
+        : (isOpened ? '' : '<div class="door-badge">🔒</div>');
+
+      leaf.innerHTML =
+        '<div class="door-hinge"></div>' +
+        '<div class="door-knob"></div>' +
+        '<div class="door-decor">' + DOOR_DECORS[i % DOOR_DECORS.length] + '</div>' +
+        '<div class="door-num" style="font-size:' + fontSize + ';">' + numText + '</div>' +
+        badgeHtml;
+
+      slot.appendChild(leaf);
+
+      (function (dStr, sEl) {
+        sEl.addEventListener('click', function () {
+          handleDoorClick(dStr, sEl);
+        });
+      })(dayStr, slot);
+
+      grid.appendChild(slot);
+    }
+
+    updateGMTClockAndCountdown();
+  }
+
+  function handleDoorClick(dayStr, slotEl) {
+    var nextDoor = addStr(state.openedCount, '1');
+
+    // Already opened -> re-open Spring-Squishy Stage anytime
+    if (cmpStr(dayStr, state.openedCount) <= 0) {
+      openStage(dayStr, false);
+      return;
+    }
+
+    // Today's unlocked door in British Winter Time (GMT)
+    if (dayStr === nextDoor && canOpenTodayGMT()) {
+      var interior = slotEl.querySelector('.door-interior');
+      var mini = document.createElement('canvas');
+      mini.className = 'mini-canvas';
+      mini.width = 120;
+      mini.height = 120;
+      drawMiniPreview(mini, getSquishyForDay(dayStr));
+      interior.innerHTML = '';
+      interior.appendChild(mini);
+
+      state.openedCount = dayStr;
+      state.lastOpenedDateGMT = getTodayGMTDateString();
+      saveState();
+
+      slotEl.classList.remove('ready');
+      slotEl.classList.add('opened');
+      playSound('door');
+
+      setTimeout(function () {
+        openStage(dayStr, true);
+        renderCalendar();
+      }, 360);
+      return;
+    }
+
+    // Locked door -> shake & friendly British Winter Time (GMT) message
+    playSound('knock');
+    slotEl.classList.remove('shake');
+    void slotEl.offsetWidth;
+    slotEl.classList.add('shake');
+
+    if (dayStr === nextDoor && !canOpenTodayGMT()) {
+      showToast('⏳ Today\'s door is already open! Day ' + formatWithCommas(nextDoor) + ' unlocks at midnight GMT (British Winter Time).');
+    } else {
+      showToast('🔒 Doors open in order daily at midnight GMT! Open Day ' + formatWithCommas(nextDoor) + ' next.');
+    }
+  }
+
+  /* =========================================================
+     9. LIVE BRITISH WINTER TIME (GMT) CLOCK & MIDNIGHT ROLLOVER
+     ========================================================= */
+  var lastSeenGMTDate = getTodayGMTDateString();
+
+  function updateGMTClockAndCountdown() {
+    var now = new Date();
+    var pill = document.getElementById('status-pill');
+    var clockPill = document.getElementById('gmt-clock-pill');
+    var nextDoor = addStr(state.openedCount, '1');
+
+    // Update live British Winter Time clock in header
+    clockPill.textContent = '🕰️ ' + getLiveGMTClockString(now);
+
+    if (canOpenTodayGMT()) {
+      pill.className = 'status-pill ready';
+      pill.textContent = '✨ Day ' + formatWithCommas(nextDoor) + ' Ready! (GMT)';
+    } else {
+      var diff = getMsUntilNextGMTMidnight(now);
+      var h = pad2(Math.floor(diff / 3600000));
+      var m = pad2(Math.floor((diff % 3600000) / 60000));
+      var s = pad2(Math.floor((diff % 60000) / 1000));
+      pill.className = 'status-pill';
+      pill.textContent = '⏳ Day ' + formatWithCommas(nextDoor) + ' in ' + h + ':' + m + ':' + s + ' GMT';
+    }
+  }
+
+  setInterval(function () {
+    var todayGMT = getTodayGMTDateString();
+    if (todayGMT !== lastSeenGMTDate) {
+      lastSeenGMTDate = todayGMT;
+      renderCalendar();
+      showToast('🎄 Midnight GMT (British Winter Time)! Today\'s new Advent door is unlocked!');
+    } else {
+      updateGMTClockAndCountdown();
+    }
+  }, 1000);
+
+  /* =========================================================
+     10. BUTTON EVENT LISTENERS & MENU CONTROLS
+     ========================================================= */
+  var resetArmed = false;
+  var resetTimer = null;
+
+  function resetResetBtn() {
+    resetArmed = false;
+    clearTimeout(resetTimer);
+    document.getElementById('btn-reset').textContent = 'Reset Calendar';
+  }
+
+  document.getElementById('btn-prev').addEventListener('click', function () {
+    if (cmpStr(currentPage, '1') > 0) {
+      currentPage = subStr(currentPage, '1');
+      renderCalendar();
+    }
+  });
+
+  document.getElementById('btn-next').addEventListener('click', function () {
+    currentPage = addStr(currentPage, '1');
+    renderCalendar();
+  });
+
+  document.getElementById('btn-jump-today').addEventListener('click', function () {
+    var focusDay = canOpenTodayGMT()
+      ? addStr(state.openedCount, '1')
+      : (cmpStr(state.openedCount, '0') > 0 ? state.openedCount : '1');
+    currentPage = getPageForDay(focusDay);
+    renderCalendar();
+    showToast('🎁 Jumped to Day ' + formatWithCommas(focusDay) + '!');
+  });
+
+  document.getElementById('btn-open-menu').addEventListener('click', function () {
+    document.getElementById('btn-sound-toggle').textContent = state.sound ? 'ON' : 'OFF';
+    resetResetBtn();
+    document.getElementById('menu-modal').classList.add('open');
+  });
+
+  document.getElementById('btn-close-menu').addEventListener('click', function () {
+    document.getElementById('menu-modal').classList.remove('open');
+    resetResetBtn();
+  });
+
+  // Close modals if user clicks outside the card on the backdrop
+  document.getElementById('menu-modal').addEventListener('click', function (e) {
+    if (e.target === this) {
+      this.classList.remove('open');
+      resetResetBtn();
+    }
+  });
+
+  document.getElementById('stage-modal').addEventListener('click', function (e) {
+    if (e.target === this) {
+      closeStage();
+    }
+  });
+
+  document.getElementById('btn-sound-toggle').addEventListener('click', function () {
+    state.sound = !state.sound;
+    saveState();
+    this.textContent = state.sound ? 'ON' : 'OFF';
+    if (state.sound) playSound('jingle');
+  });
+
+  function handlePeekSubmit() {
+    var raw = cleanIntStr(document.getElementById('peek-input').value);
+    if (raw === '0') {
+      showToast('Enter a number 1 or higher!');
+      return;
+    }
+    currentPage = getPageForDay(raw);
+    document.getElementById('menu-modal').classList.remove('open');
+    renderCalendar();
+    showToast('🔭 Peeking at Day ' + formatWithCommas(raw) + '!');
+  }
+
+  document.getElementById('btn-peek-go').addEventListener('click', handlePeekSubmit);
+  document.getElementById('peek-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') handlePeekSubmit();
+  });
+
+  document.getElementById('btn-test-next').addEventListener('click', function () {
+    state.lastOpenedDateGMT = '1999-12-24';
+    saveState();
+    var nextDoor = addStr(state.openedCount, '1');
+    currentPage = getPageForDay(nextDoor);
+    document.getElementById('menu-modal').classList.remove('open');
+    renderCalendar();
+    showToast('🎅 Demo Unlock: Day ' + formatWithCommas(nextDoor) + ' is ready now!');
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      this.textContent = 'Tap Again to Confirm!';
+      resetTimer = setTimeout(resetResetBtn, 4000);
+      return;
+    }
+    state.openedCount = '0';
+    state.lastOpenedDateGMT = null;
+    state.totalSquishes = 0;
+    saveState();
+    currentPage = '1';
+    resetResetBtn();
+    document.getElementById('menu-modal').classList.remove('open');
+    renderCalendar();
+    showToast('🔄 Calendar reset to Day 1!');
+  });
+
+  document.getElementById('btn-stage-squish').addEventListener('click', pokeSquishy);
+  document.getElementById('btn-stage-boing').addEventListener('click', boingSquishy);
+  document.getElementById('btn-stage-close').addEventListener('click', closeStage);
+
+  // Boot the Advent Calendar
+  loadState();
+  renderCalendar();
+})();
+</script>
+</body>
+</html>
